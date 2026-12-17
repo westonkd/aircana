@@ -1,6 +1,6 @@
 ---
 name: <%= agent_name %>
-description: <%= agent_description %>
+description: <%= helpers.yaml_scalar(agent_description) %>
 model: inherit
 color: <%= color %>
 ---

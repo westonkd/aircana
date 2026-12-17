@@ -157,6 +157,9 @@ module Aircana
       end
 
       def self.generate_skill_description_from_manifest(manifest, kb_name)
+        custom_description = manifest["description"].to_s.strip
+        return custom_description unless custom_description.empty?
+
         # Generate a description optimized for Claude's skill discovery
         source_count = manifest["sources"]&.size || 0
         "Discover critical context for #{kb_name.split("-").join(" ")} from #{source_count} knowledge sources"

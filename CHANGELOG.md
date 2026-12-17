@@ -5,6 +5,13 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Added
+- An optional `description` in a knowledge base's `manifest.json` now sets the SKILL.md and agent descriptions, and refreshes keep it
+  - Without it, the generated "Discover critical context for..." description is used, as before
+  - Descriptions are quoted in frontmatter when YAML needs it, so a colon no longer breaks parsing
+
 ## [5.2.8]
 
 ### Fixed

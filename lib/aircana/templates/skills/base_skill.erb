@@ -1,6 +1,6 @@
 ---
 name: Learn <%= kb_name.split("-").map(&:capitalize).join(" ") %>
-description: <%= skill_description %>
+description: <%= helpers.yaml_scalar(skill_description) %>
 ---
 
 # Learn <%= kb_name.split("-").map(&:capitalize).join(" ") %>
