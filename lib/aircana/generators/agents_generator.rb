@@ -38,6 +38,9 @@ module Aircana
       end
 
       def self.generate_agent_description_from_manifest(manifest, kb_name)
+        custom_description = manifest["description"].to_s.strip
+        return custom_description unless custom_description.empty?
+
         # Same description as skill - optimized for Claude's agent discovery
         source_count = manifest["sources"]&.size || 0
         "Discover critical context for #{kb_name.split("-").join(" ")} from #{source_count} knowledge sources"

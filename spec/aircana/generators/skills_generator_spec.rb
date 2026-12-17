@@ -219,6 +219,22 @@ RSpec.describe Aircana::Generators::SkillsGenerator do
       expect(description).to eq("Discover critical context for empty kb from 0 knowledge sources")
     end
 
+    it "uses the manifest description when present" do
+      manifest = { "description" => "Assign To and assignment overrides", "sources" => [{ "type" => "confluence" }] }
+
+      description = described_class.generate_skill_description_from_manifest(manifest, "assign-to")
+
+      expect(description).to eq("Assign To and assignment overrides")
+    end
+
+    it "falls back to the generated description when the manifest description is blank" do
+      manifest = { "description" => "  ", "sources" => [{ "type" => "confluence" }] }
+
+      description = described_class.generate_skill_description_from_manifest(manifest, "assign-to")
+
+      expect(description).to eq("Discover critical context for assign to from 1 knowledge sources")
+    end
+
     it "formats kb name with spaces" do
       manifest = { "sources" => [{ "type" => "confluence" }] }
 

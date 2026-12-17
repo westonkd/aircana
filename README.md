@@ -343,6 +343,8 @@ In many cases, adding the actual knowledge base to version control is undesirabl
 
 Aircana manages a per-knowledge-base `manifest.json` file to track knowledge sources without committing the actual content. Team members can refresh knowledge bases using `aircana kb refresh`.
 
+Add an optional `description` key to `manifest.json` to control how Claude Code finds the skill and agent. Refreshes keep it. Without it, Aircana writes a generic description from the knowledge base name.
+
 For remote knowledge bases, actual content is stored in `~/.claude/skills/<kb-name>/`. For local knowledge bases, content is version-controlled in `agents/<kb-name>/knowledge/` and synced to the runtime location.
 
 ### Plugin Artifacts
